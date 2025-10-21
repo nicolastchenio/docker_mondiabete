@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Interface Web - Prédiction Diabète</title>
+  <link rel="stylesheet" href="{{ url_for('web_api.static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Prédiction du Risque de Diabète</h1>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('web_api.predict_form') }}" method="POST">
+      <label>Âge :</label>
+      <input type="number" name="age" min="0" required>
+
+      <label>Genre :</label>
+      <select name="gender" required>
+        <option value="">-- Choisir --</option>
+        <option value="male">Homme</option>
+        <option value="female">Femme</option>
+      </select>
+
+      <button type="submit">Prédire</button>
+    </form>
+
+    {% if result %}
+      <div class="result">
+        <h2>Résultat :</h2>
+        <p><strong>Probabilité :</strong> {{ result.probability }}</p>
+        <p><strong>Décision :</strong> {{ decision }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

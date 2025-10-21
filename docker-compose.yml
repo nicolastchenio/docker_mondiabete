@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  api_mondiabete:
+    build: ./api_mondiabete
+    container_name: api_mondiabete
+    ports:
+      - "5000:5000"
+    networks:
+      - diabete_network
+
+  web_mondiabete:
+    build: ./web_mondiabete
+    container_name: web_mondiabete
+    ports:
+      - "5001:5001"
+    environment:
+      # Important : l'interface web doit connaître l'URL de l'API dans le réseau Docker
+      - API_URL=http://api_mondiabete:5000/predict
+    depends_on:
+      - api_mondiabete
+    networks:
+      - diabete_network
+
+networks:
+  diabete_network:
+    driver: bridge
